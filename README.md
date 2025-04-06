@@ -11,7 +11,7 @@ Una plataforma web moderna para ayudar a la comunidad universitaria a encontrar 
 - 📍 Categorización por ubicaciones
 - 🔔 Notificaciones en tiempo real
 - 🌐 Interfaz en español
-- 🎨 Tema claro/oscuro
+- � Tema claro/oscuro
 
 ## 🚀 Tecnologías Utilizadas
 
@@ -61,41 +61,33 @@ Una plataforma web moderna para ayudar a la comunidad universitaria a encontrar 
 
 3. Crea un archivo `.env.local` en la raíz del proyecto con las siguientes variables:
 
-   ```plaintext
+   ```env
+   # Firebase Configuration
+   NEXT_PUBLIC_FIREBASE_API_KEY="YOUR_FIREBASE_API_KEY"
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="YOUR_FIREBASE_AUTH_DOMAIN"
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID="YOUR_FIREBASE_PROJECT_ID"
+   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="YOUR_FIREBASE_STORAGE_BUCKET"
+   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="YOUR_FIREBASE_MESSAGING_SENDER_ID"
+   NEXT_PUBLIC_FIREBASE_APP_ID="YOUR_FIREBASE_APP_ID"
+   NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID="YOUR_FIREBASE_MEASUREMENT_ID"
 
+   # EmailJS Configuration
+   NEXT_PUBLIC_EMAILJS_SERVICE_ID="YOUR_EMAILJS_SERVICE_ID"
+   NEXT_PUBLIC_EMAILJS_TEMPLATE_ID="YOUR_EMAILJS_TEMPLATE_ID"
+   NEXT_PUBLIC_EMAILJS_PUBLIC_KEY="YOUR_EMAILJS_PUBLIC_KEY"
+
+   # Base URL
+   NEXT_PUBLIC_BASE_URL="http://localhost:3000"
+
+   # PWA Configuration
+   NEXT_PUBLIC_PWA_ENABLED="false"
    ```
-
-# Firebase Configuration
-
-NEXT_PUBLIC_FIREBASE_API_KEY="YOUR_FIREBASE_API_KEY"
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="YOUR_FIREBASE_AUTH_DOMAIN"
-NEXT_PUBLIC_FIREBASE_PROJECT_ID="YOUR_FIREBASE_PROJECT_ID"
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="YOUR_FIREBASE_STORAGE_BUCKET"
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="YOUR_FIREBASE_MESSAGING_SENDER_ID"
-NEXT_PUBLIC_FIREBASE_APP_ID="YOUR_FIREBASE_APP_ID"
-NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID="YOUR_FIREBASE_MEASUREMENT_ID"
-
-# EmailJS Configuration
-
-NEXT_PUBLIC_EMAILJS_SERVICE_ID="YOUR_EMAILJS_SERVICE_ID"
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID="YOUR_EMAILJS_TEMPLATE_ID"
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY="YOUR_EMAILJS_PUBLIC_KEY"
-
-# Base URL
-
-NEXT_PUBLIC_BASE_URL="http://localhost:3000"
-
-# PWA Configuration
-
-NEXT_PUBLIC_PWA_ENABLED="false"
-
-````
 
 4. Inicia el servidor de desarrollo:
 
    ```bash
    pnpm run dev
-````
+   ```
 
 5. Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
