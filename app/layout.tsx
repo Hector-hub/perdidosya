@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import "@/app/globals.css";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Navbar } from "@/components/navbar";
+import { UnibeNavbar } from "@/components/unibe-navbar";
 import { Toaster } from "react-hot-toast";
 import { Footer } from "@/components/footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "PerdidosYa! - Objetos Perdidos y Encontrados",
+  title: "Unibe noPay - Plataforma Universitaria Integral",
   description:
-    "Una plataforma para estudiantes universitarios para publicar sobre objetos perdidos y encontrados",
+    "La aplicación oficial de la Universidad Iberoamericana (UNIBE) que centraliza servicios académicos, administrativos, de comunicación y vida estudiantil",
   generator: "hecrey",
 };
 
@@ -32,7 +32,7 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="light">
-          <Navbar />
+          <UnibeNavbar />
           <div className="min-h-screen flex flex-col">
             <main className="flex-grow">{children}</main>
             <Footer />

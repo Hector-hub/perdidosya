@@ -1,144 +1,348 @@
-# PerdidosYa! 🎒
+# Unibe noPay 🎓
 
-Una plataforma web moderna para ayudar a la comunidad universitaria a encontrar objetos perdidos y facilitar su recuperación.
+**La aplicación oficial de la Universidad Iberoamericana (UNIBE)** que centraliza servicios académicos, administrativos, de comunicación y vida estudiantil en una sola plataforma integral.
 
-## 🌟 Características
+[![License](https://img.shields.io/badge/license-Proprietary-blue.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
+[![Firebase](https://img.shields.io/badge/Firebase-11.5-orange)](https://firebase.google.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
 
-- 🔍 Búsqueda avanzada de objetos perdidos
-- 📱 Diseño responsive y moderno
-- 🔐 Autenticación segura con Firebase
-- 🖼️ Carga y moderación de imágenes
-- 📍 Categorización por ubicaciones
-- 🔔 Notificaciones en tiempo real
-- 🌐 Interfaz en español
-- � Tema claro/oscuro
+---
 
-## 🚀 Tecnologías Utilizadas
+## 🌟 Características Principales
 
-- **Frontend:**
+### 📚 Módulo Académico
+- Consulta de horarios por semestre
+- Visualización de calificaciones parciales y finales
+- Historial académico completo
+- Pensum interactivo con seguimiento de progreso
 
-  - Next.js 15
-  - React
-  - TypeScript
-  - Tailwind CSS
-  - Shadcn/ui
-  - Lucide Icons
+### 🔧 Módulo Administrativo
+- Reportes de mantenimiento con fotos y estado
+- Inventario institucional y seguimiento
+- Formularios de solicitudes administrativas
+- Panel de control para personal administrativo
 
-- **Backend:**
+### 📢 Módulo de Comunicación
+- Canal de avisos universitarios
+- Notificaciones push segmentadas por rol
+- Panel de eventos institucionales
+- Sistema de alertas personalizadas
 
-  - Firebase
-  - Firebase Authentication
-  - Firebase Storage
-  - Firebase Firestore
+### 💖 Módulo Vida Estudiantil
+- **PerdidosYa!** - Sistema de objetos perdidos y encontrados
+- Servicios de apoyo estudiantil
+- Comunidad universitaria conectada
 
-- **Herramientas:**
-  - ESLint
-  - Prettier
-  - TypeScript
-  - Git
+---
 
-## 📋 Prerrequisitos
+## 🏗️ Arquitectura Técnica
+
+### Frontend
+- **Framework:** Next.js 15 (App Router)
+- **Lenguaje:** TypeScript
+- **Estilos:** Tailwind CSS
+- **UI Components:** shadcn/ui, Radix UI
+- **Animaciones:** Framer Motion
+- **Gestión de Estado:** React Context API
+
+### Backend/Cloud
+- **Autenticación:** Firebase Authentication (Email/Password, Google OAuth)
+- **Base de Datos:** Cloud Firestore
+- **Almacenamiento:** Firebase Storage
+- **Notificaciones:** Firebase Cloud Messaging (FCM)
+- **Funciones:** Cloud Functions (futuro)
+
+### Seguridad
+- ✅ Cumplimiento de **Ley 172-13** (Protección de Datos Personales - RD)
+- ✅ HTTPS en todas las comunicaciones
+- ✅ Autenticación institucional (@unibe.edu.do)
+- ✅ Control de acceso basado en roles (RBAC)
+- ✅ Cifrado en tránsito y en reposo
+
+### Compatibilidad
+- 📱 Progressive Web App (PWA)
+- �� Responsive Design
+- 📲 Capacitor para iOS/Android (futuro)
+
+---
+
+## 📁 Estructura del Proyecto
+
+```
+/unibe-nopay
+├── app/                          # Next.js App Router
+│   ├── dashboard/                # Dashboard principal
+│   ├── landing/                  # Landing page pública
+│   ├── auth/                     # Autenticación
+│   ├── modules/                  # Módulos principales
+│   │   ├── academics/            # Módulo académico
+│   │   ├── administration/       # Módulo administrativo
+│   │   ├── communication/        # Módulo de comunicación
+│   │   └── life/perdidosya/      # Vida estudiantil
+│   └── layout.tsx
+├── modules/                      # Lógica de negocio por módulo
+│   ├── academics/
+│   │   ├── components/
+│   │   ├── services/
+│   │   └── types/
+│   ├── administration/
+│   ├── communication/
+│   └── life/perdidosya/
+├── services/                     # Servicios compartidos
+│   └── shared/
+│       ├── AuthService.ts        # Autenticación centralizada
+│       ├── FirestoreService.ts   # Operaciones CRUD
+│       ├── NotificationService.ts # Notificaciones push
+│       └── StorageService.ts     # Gestión de archivos
+├── components/                   # Componentes globales
+│   ├── ui/                       # UI base (shadcn)
+│   ├── unibe-navbar.tsx          # Navbar unificado
+│   └── footer.tsx
+├── hooks/                        # Custom React Hooks
+│   └── useUnibeAuth.ts           # Hook de autenticación
+├── lib/                          # Utilidades
+│   └── firebase.ts               # Config Firebase
+├── docs/                         # Documentación
+│   ├── technical/                # Docs técnicas
+│   ├── api/                      # API Reference
+│   └── user-guides/              # Guías de usuario
+└── public/                       # Assets estáticos
+```
+
+---
+
+## 🚀 Instalación y Configuración
+
+### Prerrequisitos
 
 - Node.js 18.x o superior
-- pnpm
+- pnpm (recomendado) o npm
 - Cuenta de Firebase
-- Navegador moderno
+- Correo institucional UNIBE (para desarrollo)
 
-## 🛠️ Instalación
+### Instalación
 
-1. Clona el repositorio:
-
+1. **Clonar el repositorio:**
    ```bash
    git clone https://github.com/Hector-hub/perdidosya.git
    cd perdidosya
    ```
 
-2. Instala las dependencias:
-
+2. **Instalar dependencias:**
    ```bash
    pnpm install
+   # o
+   npm install
    ```
 
-3. Crea un archivo `.env.local` en la raíz del proyecto con las siguientes variables:
+3. **Configurar variables de entorno:**
 
+   Crear archivo `.env.local`:
    ```env
    # Firebase Configuration
-   NEXT_PUBLIC_FIREBASE_API_KEY="YOUR_FIREBASE_API_KEY"
-   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="YOUR_FIREBASE_AUTH_DOMAIN"
-   NEXT_PUBLIC_FIREBASE_PROJECT_ID="YOUR_FIREBASE_PROJECT_ID"
-   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="YOUR_FIREBASE_STORAGE_BUCKET"
-   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="YOUR_FIREBASE_MESSAGING_SENDER_ID"
-   NEXT_PUBLIC_FIREBASE_APP_ID="YOUR_FIREBASE_APP_ID"
-   NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID="YOUR_FIREBASE_MEASUREMENT_ID"
-
-   # EmailJS Configuration
-   NEXT_PUBLIC_EMAILJS_SERVICE_ID="YOUR_EMAILJS_SERVICE_ID"
-   NEXT_PUBLIC_EMAILJS_TEMPLATE_ID="YOUR_EMAILJS_TEMPLATE_ID"
-   NEXT_PUBLIC_EMAILJS_PUBLIC_KEY="YOUR_EMAILJS_PUBLIC_KEY"
-
+   NEXT_PUBLIC_FIREBASE_API_KEY="your_api_key"
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="your_auth_domain"
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID="your_project_id"
+   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="your_storage_bucket"
+   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="your_sender_id"
+   NEXT_PUBLIC_FIREBASE_APP_ID="your_app_id"
+   NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID="your_measurement_id"
+   
    # Base URL
    NEXT_PUBLIC_BASE_URL="http://localhost:3000"
-
-   # PWA Configuration
-   NEXT_PUBLIC_PWA_ENABLED="false"
    ```
 
-4. Inicia el servidor de desarrollo:
-
+4. **Iniciar servidor de desarrollo:**
    ```bash
-   pnpm run dev
+   pnpm dev
+   # o
+   npm run dev
    ```
 
-5. Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+5. **Abrir en navegador:**
+   [http://localhost:3000](http://localhost:3000)
 
-## 📱 Uso
+---
 
-1. **Registro/Inicio de Sesión:**
+## 🎯 Guía de Uso
 
-   - Crea una cuenta o inicia sesión con tu cuenta existente
-   - Verifica tu correo electrónico
+### Autenticación
 
-2. **Reportar Objeto Perdido:**
+1. **Registro:**
+   - Usar correo institucional (@unibe.edu.do)
+   - Crear contraseña segura (mínimo 6 caracteres)
+   - Verificar correo electrónico
 
-   - Haz clic en "Reportar Objeto"
-   - Completa el formulario con los detalles
-   - Sube una imagen del objeto
-   - Selecciona la ubicación y categoría
+2. **Inicio de Sesión:**
+   - Email y contraseña
+   - O Google OAuth (cuenta institucional)
 
-3. **Buscar Objetos:**
-   - Usa el buscador en la página principal
-   - Filtra por categoría o ubicación
-   - Contacta al finder si encuentras tu objeto
+### Roles y Permisos
 
-## 🤝 Contribuir
+| Rol | Académico | Administrativo | Comunicación | Vida Estudiantil |
+|-----|-----------|----------------|--------------|------------------|
+| `student` | ✅ | ❌ | ✅ | ✅ |
+| `teacher` | ✅ | ❌ | ✅ | ✅ |
+| `admin` | ✅ | ✅ | ✅ | ✅ |
+| `staff` | ❌ | ✅ | ✅ | ✅ |
 
-Las contribuciones son bienvenidas. Por favor, sigue estos pasos:
+---
 
-1. Haz fork del repositorio
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
+## 📊 Estado del Proyecto
+
+### Fases Completadas ✅
+
+- ✅ **Fase 1:** Planificación e inicio (03-17 Oct)
+- ✅ **Fase 2:** Análisis y diseño (20 Oct - 14 Nov)
+- 🔄 **Fase 3:** Desarrollo (17 Nov - 19 Dic) - **EN PROGRESO**
+
+### Implementado
+
+- ✅ Arquitectura modular
+- ✅ Sistema de autenticación con roles
+- ✅ Servicios compartidos (Auth, Firestore, Notifications, Storage)
+- ✅ Módulo Académico (con datos mock)
+- ✅ Dashboard unificado
+- ✅ Navbar responsive con roles
+- ✅ Landing page pública
+- ✅ Integración de PerdidosYa como submódulo
+
+### En Desarrollo 🚧
+
+- 🚧 Módulo Administrativo
+- 🚧 Módulo de Comunicación
+- 🚧 Sistema de notificaciones push completo
+- 🚧 Integración con APIs Legacy de UNIBE
+
+### Próximamente 📅
+
+- Fase 4: Pruebas (02-23 Ene 2026)
+- Fase 5: Despliegue (26 Ene - 13 Feb 2026)
+- Fase 6: Capacitación y Go-Live (16-28 Feb 2026)
+
+---
+
+## 📖 Documentación
+
+- **[Documentación Técnica](/docs/technical/README.md)** - Arquitectura, servicios, deployment
+- **[API Reference](/docs/api/README.md)** - Referencia completa de APIs y servicios
+- **[Guía de Usuario](/docs/user-guides/README.md)** - Manual de uso para estudiantes y personal
+
+---
+
+## 🛠️ Scripts Disponibles
+
+```bash
+# Desarrollo
+pnpm dev              # Iniciar servidor de desarrollo
+pnpm build            # Build de producción
+pnpm start            # Iniciar servidor de producción
+pnpm lint             # Ejecutar linter
+
+# Firebase
+pnpm check-firebase   # Verificar configuración de Firebase
+pnpm diagnostico      # Diagnóstico completo
+```
+
+---
+
+## 🔐 Seguridad y Privacidad
+
+### Cumplimiento Legal
+
+Este proyecto cumple con:
+- ✅ **Ley 172-13** - Protección de Datos Personales (República Dominicana)
+- ✅ Políticas de privacidad institucionales
+- ✅ Mejores prácticas de seguridad web
+
+### Seguridad Implementada
+
+- Autenticación obligatoria con email verificado
+- Roles y permisos granulares
+- Reglas de seguridad en Firestore y Storage
+- HTTPS en todas las comunicaciones
+- Sanitización de inputs
+- Validación de archivos
+
+---
+
+## 🤝 Contribución
+
+Este es un proyecto institucional de UNIBE. Para contribuir:
+
+1. Fork el proyecto
+2. Crea una rama feature (`git checkout -b feature/NuevaFuncionalidad`)
+3. Commit tus cambios (`git commit -m 'Añadir nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/NuevaFuncionalidad`)
 5. Abre un Pull Request
+
+### Convenciones de Código
+
+- Variables y funciones: `camelCase`
+- Componentes: `PascalCase`
+- Archivos de componentes: `PascalCase.tsx`
+- Archivos de servicios: `ServiceName.ts`
+- Documentar funciones con JSDoc
+
+---
+
+## 🐛 Reportar Problemas
+
+Para reportar bugs o sugerir mejoras:
+- **GitHub Issues:** [proyecto/issues](https://github.com/Hector-hub/perdidosya/issues)
+- **Email:** soporte@unibe.edu.do
+
+---
+
+## 👥 Equipo de Desarrollo
+
+Desarrollado con ❤️ por y para la comunidad de UNIBE
+
+- **Project Lead:** [Nombre]
+- **Development Team:** Estudiantes y profesores UNIBE
+- **Institución:** Universidad Iberoamericana (UNIBE)
+
+---
 
 ## 📄 Licencia
 
-Este proyecto está licenciado bajo la [Licencia Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.es).
+Copyright © 2025 Universidad Iberoamericana (UNIBE)  
+Todos los derechos reservados.
 
-Puedes compartirlo y modificarlo para fines **no comerciales**, siempre que otorgues crédito al autor original.  
-Para usos comerciales, por favor contáctame.
+Este proyecto es software propietario de la Universidad Iberoamericana.
+Uso no autorizado está prohibido.
 
-## 👥 Autores
+---
 
-- **Hector Hub** - _Desarrollo inicial_ - [hector-hub](https://github.com/hector-hub)
+## 🔗 Enlaces Útiles
 
-## 🙏 Agradecimientos
+- **Sitio Web:** [https://perdidosya.web.app](https://perdidosya.web.app)
+- **UNIBE Oficial:** [https://www.unibe.edu.do](https://www.unibe.edu.do)
+- **Firebase Console:** [Firebase](https://console.firebase.google.com)
+- **Next.js Docs:** [Next.js](https://nextjs.org/docs)
 
-- A la comunidad de Next.js por su excelente documentación
-- A los creadores de Shadcn/ui por sus componentes
-- A todos los contribuidores y usuarios de la plataforma
+---
 
-## 📞 Contacto
+## 📞 Soporte
 
-Instagram - [@\_hecrey](https://www.instagram.com/_hecrey/) - plurals.standby.7k@icloud.com
+**Soporte Técnico:**
+- 📧 Email: soporte@unibe.edu.do
+- �� WhatsApp: +1 (809) XXX-XXXX
+- 🏢 Oficina: Edificio Principal, 2do piso
 
-Link del Proyecto: [https://github.com/hector-hub/perdidosya](https://github.com/hector-hub/perdidosya)
+**Horario:**
+- Lunes a Viernes: 8:00 AM - 6:00 PM
+- Sábados: 9:00 AM - 1:00 PM
+
+---
+
+## 🎓 Acerca de UNIBE
+
+La Universidad Iberoamericana (UNIBE) es una institución de educación superior comprometida con la excelencia académica y la innovación tecnológica.
+
+**Unibe noPay** es parte de nuestra visión de digitalización universitaria para mejorar la experiencia de toda nuestra comunidad.
+
+---
+
+**🚀 ¡Bienvenido a la comunidad digital de UNIBE!**

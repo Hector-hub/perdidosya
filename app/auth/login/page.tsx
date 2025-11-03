@@ -16,10 +16,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Users } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import useAuth from "@/hooks/useAuth";
+import { useMockAuth } from "@/hooks/useMockAuth";
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
 
 export default function AuthPage() {
   const [email, setEmail] = useState("");
@@ -31,11 +32,11 @@ export default function AuthPage() {
     loginWithGoogle,
     loading,
     error: authError,
-  } = useAuth();
+  } = useMockAuth();
 
   const validateUniversityEmail = (email: string) => {
-    // This is a simple check - in a real app, you'd validate against your university's domain
-    return email.endsWith(".edu");
+    // Validate UNIBE email domain (@unibe.edu.do) or any .edu domain
+    return email.endsWith("@unibe.edu.do") || email.includes(".edu");
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -43,7 +44,7 @@ export default function AuthPage() {
     setError("");
 
     if (!validateUniversityEmail(email)) {
-      setError("Please use your university email address (.edu)");
+      setError("Por favor usa tu correo institucional (@unibe.edu.do)");
       return;
     }
 
@@ -59,7 +60,7 @@ export default function AuthPage() {
     setError("");
 
     if (!validateUniversityEmail(email)) {
-      setError("Please use your university email address (.edu)");
+      setError("Por favor usa tu correo institucional (@unibe.edu.do)");
       return;
     }
 
@@ -243,6 +244,133 @@ export default function AuthPage() {
             </Card>
           </TabsContent>
         </Tabs>
+
+        {/* Mock Users Section */}
+        <Card className="mt-6 border-blue-200 bg-blue-50 dark:bg-blue-950 dark:border-blue-800">
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <Users className="h-5 w-5 text-blue-600" />
+              <CardTitle className="text-lg">
+                Usuarios de Prueba (Mock)
+              </CardTitle>
+            </div>
+            <CardDescription>
+              Usa estas credenciales para probar diferentes roles
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="grid gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail("juan.perez@unibe.edu.do");
+                  setPassword("student123");
+                }}
+                className="text-left p-3 rounded-lg border bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-medium text-sm">
+                      Juan Pérez - Estudiante
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      juan.perez@unibe.edu.do
+                    </p>
+                  </div>
+                  <Badge
+                    variant="secondary"
+                    className="bg-blue-100 text-blue-700"
+                  >
+                    Estudiante
+                  </Badge>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail("maria.garcia@unibe.edu.do");
+                  setPassword("teacher123");
+                }}
+                className="text-left p-3 rounded-lg border bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-medium text-sm">
+                      Dra. María García - Docente
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      maria.garcia@unibe.edu.do
+                    </p>
+                  </div>
+                  <Badge
+                    variant="secondary"
+                    className="bg-purple-100 text-purple-700"
+                  >
+                    Docente
+                  </Badge>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail("carlos.rodriguez@unibe.edu.do");
+                  setPassword("admin123");
+                }}
+                className="text-left p-3 rounded-lg border bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-medium text-sm">
+                      Carlos Rodríguez - Admin
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      carlos.rodriguez@unibe.edu.do
+                    </p>
+                  </div>
+                  <Badge
+                    variant="secondary"
+                    className="bg-orange-100 text-orange-700"
+                  >
+                    Admin
+                  </Badge>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail("pedro.martinez@unibe.edu.do");
+                  setPassword("staff123");
+                }}
+                className="text-left p-3 rounded-lg border bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-medium text-sm">
+                      Pedro Martínez - Mantenimiento
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      pedro.martinez@unibe.edu.do
+                    </p>
+                  </div>
+                  <Badge
+                    variant="secondary"
+                    className="bg-green-100 text-green-700"
+                  >
+                    Staff
+                  </Badge>
+                </div>
+              </button>
+            </div>
+
+            <div className="text-xs text-gray-500 pt-2 border-t">
+              💡 Haz click en cualquier usuario para autocompletar las
+              credenciales
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
